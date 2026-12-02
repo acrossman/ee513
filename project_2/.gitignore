@@ -12,3 +12,6 @@ __pycache__/
 
 # Trained checkpoints (the exported ONNX model is committed when it is ready)
 models/*.pt
+
+# Written by reproduce.sh
+outputs/

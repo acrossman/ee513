@@ -5,6 +5,9 @@ matplotlib==3.11.2
 opencv-contrib-python==5.0.0.93
 rawpy==0.27.1
 torch==2.14.0
+torchvision==0.29.0
+torchmetrics==1.9.0
 onnx==1.23.2
+onnxscript==0.7.2
 onnxruntime==1.31.1
 pytest==9.1.1
