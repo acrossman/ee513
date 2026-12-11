@@ -23,7 +23,7 @@ M = np.mean([np.array([[0.382, 0.425, 0.073], [-0.044, 1.077, -0.097], [-0.086, 
 GAINS_FLUORESCENT = np.array([np.mean([1.6042, 1.6018, 1.5959]), 1.0, np.mean([2.5774, 2.5792, 2.5753])])
 GAINS_DAYLIGHT = np.array([2.078, 1.0, 1.537])
 
-BURSTS = {"ISO 100, 1/15 s": {"folder": "burst_iso100_1-15s", "dark": "dark_iso100_0.5s", "sigma": 0.00270, "h_after": 5.6},
+BURSTS = {"ISO 100, 1/15 s": {"folder": "burst_iso100_1-15s", "dark": "dark_iso100_0.5s", "sigma": 0.00270, "h_after": 4.0},
           "ISO 798, 1/15 s": {"folder": "burst_iso798_1-15s", "dark": "dark_iso798_1-15s", "sigma": 0.00377, "h_after": 5.6},
           "ISO 6399, 1/100 s": {"folder": "burst_iso6399_1-100s", "dark": "dark_iso6399_1-100s", "sigma": 0.01744, "h_after": 4.0}}
 ROTATIONS = {1: 0, 3: 2, 6: -1, 8: 1}

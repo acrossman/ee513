@@ -5,7 +5,7 @@ import numpy as np
 from onnxruntime.quantization import quantize_static, CalibrationDataReader
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "figures"))
-from common import CAPTURES, DERIVED, MODELS, BURSTS, GAINS_FLUORESCENT, read_raw, first_frame, black_of, onnx_planes
+from common import CAPTURES, DERIVED, MODELS, BURSTS, GAINS_FLUORESCENT, read_raw, first_frame, black_of, onnx_planes, display
 from isp.rawio import normalize_per_channel
 from isp.pipeline import black_level, lens_shading, white_balance_mosaic
 from isp.defects import correct_defects
@@ -49,7 +49,7 @@ print(f"wrote {INT8_PATH.name}: {FLOAT_PATH.stat().st_size / 1024:.0f} kB float3
 flat_region = np.load(DERIVED / "flat_planes.npy")[:, 100:1636, 132:2180]
 sessions = {"float32": load_session(FLOAT_PATH), "int8": load_session(INT8_PATH)}
 inside = np.s_[BORDER:-BORDER, BORDER:-BORDER]
-print("PSNR (dB) against the average of frames 2 to 16, linear RGB, mean over 24 tiles; int8 - float32 +/- spread / sqrt(24)")
+print("PSNR (dB) against the average of frames 2 to 16, display image (color matrix and sRGB curve), mean over 24 tiles; int8 - float32 +/- spread / sqrt(24)")
 for label, burst in BURSTS.items():
     black = black_of(burst["dark"])
     frame = normalize_per_channel(read_raw(first_frame(burst["folder"])), black)
@@ -60,7 +60,7 @@ for label, burst in BURSTS.items():
     tiles = {}
     for name, session in sessions.items():
         out = mhc(white_balance_mosaic(lens_shading(onnx_planes(session, frame), flat_region), GAINS_FLUORESCENT))
-        tiles[name] = np.array([psnr(out[i * TILE:(i + 1) * TILE, j * TILE:(j + 1) * TILE][inside], target[i * TILE:(i + 1) * TILE, j * TILE:(j + 1) * TILE][inside])
+        tiles[name] = np.array([psnr(display(out[i * TILE:(i + 1) * TILE, j * TILE:(j + 1) * TILE][inside]), display(target[i * TILE:(i + 1) * TILE, j * TILE:(j + 1) * TILE][inside]))
                                 for i, j in SCORE_TILES])
     cost = tiles["int8"] - tiles["float32"]
     print(f"{label:18s} float32 {tiles['float32'].mean():6.2f}  int8 {tiles['int8'].mean():6.2f}  int8 - float32 {cost.mean():+.3f} +/- {cost.std(ddof=1) / np.sqrt(len(cost)):.3f}")

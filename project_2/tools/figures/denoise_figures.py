@@ -26,7 +26,7 @@ def back(mosaic):
 
 def tile_psnr(img, target):
     inside = np.s_[BORDER:-BORDER, BORDER:-BORDER]
-    return np.mean([psnr(img[i * TILE:(i + 1) * TILE, j * TILE:(j + 1) * TILE][inside], target[i * TILE:(i + 1) * TILE, j * TILE:(j + 1) * TILE][inside])
+    return np.mean([psnr(display(img[i * TILE:(i + 1) * TILE, j * TILE:(j + 1) * TILE][inside]), display(target[i * TILE:(i + 1) * TILE, j * TILE:(j + 1) * TILE][inside]))
                     for i, j in SCORE_TILES])
 
 
